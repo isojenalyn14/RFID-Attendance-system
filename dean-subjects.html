@@ -69,6 +69,30 @@
                 </div>
             </div>
 
+            <section class="panel" data-flashdrive-panel>
+                <div class="panel-heading">
+                    <div>
+                        <h2>Flashdrive Excel Library</h2>
+                        <p>Plug in the flashdrive that holds the Excel library (.xlsx). Students, subjects, enrollments, and staff accounts are loaded into the system automatically and stay in the database after the flashdrive is removed.</p>
+                    </div>
+                    <span class="status status-warning" data-flashdrive-badge style="white-space:nowrap">Checking...</span>
+                </div>
+                <p class="muted" data-flashdrive-status role="status">Checking for flashdrive...</p>
+                <div class="form-actions" style="justify-content:flex-start;margin-top:12px">
+                    <button type="button" class="secondary-button" data-flashdrive-scan>Check Flashdrive Now</button>
+                </div>
+                <form data-import-form style="margin-top:16px">
+                    <div class="form-grid">
+                        <label>Or import an Excel file from this computer
+                            <input type="file" name="file" accept=".xlsx,.xlsm" data-import-file required>
+                        </label>
+                    </div>
+                    <div class="form-actions"><button type="submit" class="secondary-button">Import Excel File</button></div>
+                </form>
+                <div class="notice" data-import-result hidden></div>
+                <p class="muted" style="margin-top:12px">Sheets are matched by column header, so column order does not matter: <strong>Students</strong> (Student ID, Full Name, Email, RFID UID, Program, Year Level, Section, Username, Password), <strong>Subjects</strong> (Subject Code, Subject Name, Department, Schedule, Room, Start Time, End Time, Grace Period, Instructor), <strong>Enrollments</strong> (Student ID, Subject Code), and <strong>Instructors / Deans</strong> (Employee ID, Full Name, Email, Department, Role, Username, Password). Imported accounts without a password in the file use the default password <strong>norsu12345</strong> with their Student/Employee ID as username. A blank workbook template is included at <strong>database/library-template.xlsx</strong>.</p>
+            </section>
+
             <section class="panel">
                 <div class="toolbar">
                     <input class="search-box" type="search" placeholder="Search subject..." data-table-search="subjectsTable">
@@ -136,5 +160,6 @@
     <script src="dean.js"></script>
 <script src="assets/js/api.js"></script><script src="assets/js/portal.js"></script><script src="assets/js/auth.js"></script>
 <script src="assets/js/system.js"></script>
+<script src="assets/js/flashdrive.js"></script>
 </body>
 </html>

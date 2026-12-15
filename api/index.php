@@ -334,6 +334,59 @@ try {
             $q->execute([$uid,$studentId]);
             respond(['success'=>true,'message'=>'RFID card assigned.']);
 
+        case 'flashdrive-import':
+            require_role(['dean']);
+            if ($method !== 'POST') respond(['success'=>false,'message'=>'POST required.'],405);
+            require_once __DIR__ . '/lib/library_import.php';
+            try {
+                $status = flashdrive_import($pdo, !empty($input['force']));
+            } catch (RuntimeException $e) {
+                respond(['success'=>false,'message'=>$e->getMessage()],422);
+            }
+            if (!$status['detected']) {
+                respond(['success'=>true,'detected'=>false,'message'=>$status['message']]);
+            }
+            respond([
+                'success'=>true,
+                'detected'=>true,
+                'skipped'=>(bool)$status['skipped'],
+                'drive'=>$status['drive'],
+                'file'=>$status['file'],
+                'imported_at'=>$status['imported_at'],
+                'result'=>$status['result'],
+                'message'=>$status['skipped'] ? 'Flashdrive library already loaded.' : 'Flashdrive library imported.',
+            ]);
+
+        case 'import-upload':
+            require_role(['dean']);
+            if ($method !== 'POST') respond(['success'=>false,'message'=>'POST required.'],405);
+            require_once __DIR__ . '/lib/library_import.php';
+            $file = $_FILES['file'] ?? null;
+            if (!is_array($file) || !isset($file['tmp_name'])) {
+                respond(['success'=>false,'message'=>'Choose an Excel file (.xlsx) to import.'],422);
+            }
+            $error = (int)($file['error'] ?? UPLOAD_ERR_NO_FILE);
+            if ($error !== UPLOAD_ERR_OK) {
+                $tooBig = in_array($error, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
+                respond(['success'=>false,'message'=>$tooBig ? 'The Excel file is larger than the upload limit.' : 'The Excel file upload failed. Please choose the file again.'],422);
+            }
+            if (!is_uploaded_file((string)$file['tmp_name'])) {
+                respond(['success'=>false,'message'=>'The Excel file upload failed. Please choose the file again.'],422);
+            }
+            try {
+                $result = library_import_workbook($pdo, (string)$file['tmp_name'], (string)($file['name'] ?? ''));
+            } catch (RuntimeException $e) {
+                respond(['success'=>false,'message'=>$e->getMessage()],422);
+            }
+            respond([
+                'success'=>true,
+                'skipped'=>false,
+                'file'=>basename((string)($file['name'] ?? 'Excel file')),
+                'imported_at'=>date('c'),
+                'result'=>$result,
+                'message'=>'Excel file imported.',
+            ]);
+
         default:
             respond(['success'=>false,'message'=>'Unknown API action.'],404);
     }
