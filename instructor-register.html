@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Instructor Account | NORSU</title>
+    <link rel="stylesheet" href="instructor-form.css">
+    <link rel="icon" type="image/webp" href="assets/norsu.webp">
+    <link rel="stylesheet" href="assets/branding.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <img class="norsu-seal" src="assets/norsu.webp" alt="NORSU">
+        <h1>CREATE INSTRUCTOR ACCOUNT</h1>
+        <p>Register your instructor information</p>
+    </header>
+
+    <form action="#" method="POST" data-register-role="instructor">
+
+        <h2>Personal Information</h2>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="full_name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Employee ID</label>
+            <input type="text" name="employee_id" placeholder="Enter Employee ID" required>
+        </div>
+
+        <div class="form-group">
+            <label>Department</label>
+            <input type="text" name="department" placeholder="Enter Department" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter email address" required>
+        </div>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Create username" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" minlength="8" placeholder="Create password" required>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" name="confirm" minlength="8" placeholder="Confirm password" required>
+        </div>
+
+        <button type="submit">Register</button>
+       
+        <p class="back">
+            <a href="login.html">Back to Login</a>
+        </p>
+
+    </form>
+
+</div>
+
+<script src="assets/js/api.js"></script><script src="assets/js/auth.js"></script>
+</body>
+</html>

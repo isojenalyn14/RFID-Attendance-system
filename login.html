@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORSU Attendance System | Login</title>
+  <link rel="stylesheet" href="login.css">
+<style>.register-links{text-align:center;margin-top:18px;font-size:13px;color:#64748b}.register-links p{margin-bottom:8px}.register-links a{color:#1769d2;text-decoration:none;font-weight:600;margin:0 5px}.register-links a:hover{text-decoration:underline}</style>    <link rel="icon" type="image/webp" href="assets/norsu.webp">
+    <link rel="stylesheet" href="assets/branding.css">
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-card">
+      <header class="login-heading">
+        <img class="norsu-seal" src="assets/norsu.webp" alt="NORSU">
+       
+        <p class="eyebrow">NORSU RFID ATTENDANCE SYSTEM</p>
+        <h1>WELCOME!</h1>
+        <p class="subtitle">Sign in to your account</p>
+      </header>
+
+      <form action="#" method="post" data-login-form>
+        <p class="role-label">Select your account</p>
+        <div class="role-options">
+          <label class="role-option">
+            <label class="role-option">
+    <input type="radio" name="role" value="instructor" >
+    <span>Instructor</span>
+</label>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="dean" >
+            <span>Dean</span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="student" >
+            <span>Student</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input id="username" name="username" type="text" placeholder="Enter username" autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+        </div>
+
+        <button class="login-button" type="submit">Login</button>
+
+        <div class="login-links">
+          <span class="forgot-note">For password reset, contact the system administrator.</span>
+        
+        </div>
+        <div class="register-links"><p>Don't have an account? Register here:</p><a href="instructor-register.html">Instructor</a> · <a href="dean-register.html">Dean</a> · <a href="student-register.html">Student</a></div>
+      </form>
+      <footer>Negros Oriental State University · Bais City Campus</footer>
+    </section>
+  </main>
+<script src="assets/js/api.js"></script><script src="assets/js/auth.js"></script>
+</body>
+</html>

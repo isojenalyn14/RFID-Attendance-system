@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | NORSU</title>
+
+    <link rel="stylesheet" href="student.css">
+    <link rel="icon" type="image/webp" href="assets/norsu.webp">
+    <link rel="stylesheet" href="assets/branding.css">
+</head>
+
+<body data-protected data-role="student">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <img class="logo" src="assets/norsu.webp" alt="NORSU">
+
+            <div>
+                <h2>NORSU</h2>
+                <p>RFID Attendance System</p>
+            </div>
+
+        </div>
+
+        <div class="profile">
+
+            <div class="avatar" data-user-initials>
+                ST
+            </div>
+
+            <h3 data-profile-name data-user-name>
+                Student
+            </h3>
+
+            <p data-profile-program data-user-program></p>
+
+        </div>
+
+        <nav>
+
+            <a href="student-dashboard.html">
+                ▦ Dashboard
+            </a>
+
+            <a href="student-attendance.html">
+                ▤ My Attendance
+            </a>
+
+            <a href="student-subjects.html">
+                ▣ My Subjects
+            </a>
+
+            <a href="student-notifications.html">
+                ♧ Notifications
+                <span class="count" data-notification-count>
+                    0
+                </span>
+            </a>
+
+            <a class="active" href="student-settings.html">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+        <a class="logout" href="login.html" data-logout>
+            ↪ Logout
+        </a>
+
+    </aside>
+
+    <div class="main">
+
+        <header>
+
+            <button
+                class="menu-btn"
+                aria-label="Open menu"
+                onclick="toggleMenu()">
+                ☰
+            </button>
+
+            <div>
+                <h2>Settings</h2>
+                <p>Manage your account information</p>
+            </div>
+
+        </header>
+
+        <main>
+
+            <section class="panel">
+
+                <h3>Student Information</h3>
+
+                <form class="settings-form" data-profile-form>
+
+                    <label>
+                        Full Name
+                        <input
+                            type="text"
+                            name="full_name"
+                            data-profile-full-name
+                            required>
+                    </label>
+
+                    <label>
+                        Student ID
+                        <input
+                            type="text"
+                            data-profile-student-id
+                            readonly>
+                    </label>
+
+                    <label>
+                        Department
+                        <input
+                            type="text"
+                            data-profile-department
+                            readonly>
+                    </label>
+
+                    <label>
+                        Program
+                        <input
+                            type="text"
+                            data-profile-program
+                            readonly>
+                    </label>
+
+                    <label>
+                        Email Address
+                        <input
+                            type="email"
+                            name="email"
+                            data-profile-email
+                            required>
+                    </label>
+
+                    <button type="submit" class="primary-btn">
+                        Save Changes
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section class="panel">
+
+                <h3>Change Password</h3>
+
+                <form class="settings-form" data-password-form>
+
+                    <label>
+                        Current Password
+                        <input
+                            type="password"
+                            name="current_password"
+                            required>
+                    </label>
+
+                    <label>
+                        New Password
+                        <input
+                            type="password"
+                            name="new_password"
+                            minlength="8"
+                            required>
+                    </label>
+
+                    <label>
+                        Confirm New Password
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            minlength="8"
+                            required>
+                    </label>
+
+                    <button type="submit" class="primary-btn">
+                        Update Password
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="student.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/portal.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/system.js"></script>
+
+</body>
+
+</html>

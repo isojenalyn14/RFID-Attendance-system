@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NORSU Instructor Portal</title>
+    <link rel="stylesheet" href="instructor.css">
+    <link rel="icon" type="image/webp" href="assets/norsu.webp">
+    <link rel="stylesheet" href="assets/branding.css">
+</head>
+<body data-protected data-role="instructor">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="logo" src="assets/norsu.webp" alt="NORSU">
+            <h2>NORSU</h2>
+            <p>RFID Attendance System</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" data-user-initials>IN</div>
+            <div>
+                <strong data-profile-name data-user-name>Instructor</strong>
+                <span>Instructor</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a class="nav-link active" href="instructor-dashbroad.html"><span>▦</span>Dashboard</a>
+            <a class="nav-link " href="instructor-settings.html"><span>▣</span>Subject</a>
+            <a class="nav-link " href="instructor-settings.html"><span>⚙</span>Settings</a>
+        </nav>
+
+        <a class="nav-link logout" href="login.html" data-logout><span>↪</span>Logout</a>
+        <div class="sidebar-note">NORSU • Bais City Campus</div>
+    </aside>
+    <div class="sidebar-overlay"></div>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">☰</button>
+            <div class="topbar-right">
+                <span class="date" data-current-date></span>
+                <div class="mini-avatar" data-user-initials>IN</div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <section class="welcome">
+                <div>
+                    <p class="eyebrow">INSTRUCTOR PORTAL</p>
+                    <h1>Welcome, <span data-user-name>Instructor</span>!</h1>
+                    <p>Manage your subjects and view your attendance records.</p>
+                </div>
+                <div class="welcome-mark">RFID</div>
+            </section>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <div>
+                        <strong data-stat-subjects>0</strong>
+                        <span>Total Subjects</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <strong data-stat-present>0</strong>
+                        <span>Present Today</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon red">×</div>
+                    <div>
+                        <strong data-stat-absent>0</strong>
+                        <span>Absent Today</span>
+                    </div>
+                </article>
+            </div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>My Subjects</h2>
+                        <p>Quick view of your assigned subjects.</p>
+                    </div>
+                    <a class="primary-button" href="instructor-subject.html">View Subjects</a>
+                </div>
+
+                <div data-instructor-subjects><p>Loading assigned subjects...</p></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Attendance</h2>
+                        <p>Latest completed attendance sessions.</p>
+                    </div>
+                    <a class="text-link" href="instructor-subject.html">View subjects →</a>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>Session</th>
+                            </tr>
+                        </thead>
+
+                        <tbody data-instructor-attendance><tr><td colspan="5">Loading attendance...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+        <footer>© 2026 NORSU RFID Attendance System · Instructor Portal</footer>
+    </main>
+
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const overlay = document.querySelector(".sidebar-overlay");
+
+        function closeMenu() {
+            document.body.classList.remove("menu-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open menu");
+            menuButton.textContent = "☰";
+        }
+
+        menuButton.addEventListener("click", function () {
+            const isOpen = document.body.classList.toggle("menu-open");
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+            menuButton.textContent = isOpen ? "✕" : "☰";
+        });
+
+        overlay.addEventListener("click", closeMenu);
+
+        document.querySelectorAll(".navigation .nav-link, .logout").forEach(function (link) {
+            link.addEventListener("click", closeMenu);
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 1024) closeMenu();
+        });
+    </script>
+
+<script src="assets/js/api.js"></script><script src="assets/js/portal.js"></script><script src="assets/js/auth.js"></script>
+<script src="assets/js/system.js"></script>
+</body>
+</html>

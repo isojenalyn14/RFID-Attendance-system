@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Student Account | NORSU</title>
+
+    <link rel="stylesheet" href="registration.css">
+    <link rel="icon" type="image/webp" href="assets/norsu.webp">
+    <link rel="stylesheet" href="assets/branding.css">
+</head>
+
+<body>
+
+    <main class="page">
+
+        <section class="card">
+
+            <header class="heading">
+        <img class="norsu-seal" src="assets/norsu.webp" alt="NORSU">
+
+                <p class="eyebrow">
+                    NORSU RFID ATTENDANCE SYSTEM
+                </p>
+
+                <h1>CREATE STUDENT ACCOUNT</h1>
+
+                <p>
+                    Register using your official NORSU student information
+                </p>
+
+            </header>
+
+            <form data-register-role="student">
+
+                <h2>Personal Information</h2>
+
+                <div class="grid">
+
+                    <div class="group">
+                        <label for="fullname">Full Name</label>
+
+                        <input
+                            id="fullname"
+                            name="fullname"
+                            type="text"
+                            placeholder="Enter full name"
+                            required>
+                    </div>
+
+                    <div class="group">
+                        <label for="studentid">Student ID Number</label>
+
+                        <input
+                            id="studentid"
+                            name="studentid"
+                            type="text"
+                            placeholder="Enter student ID number"
+                            required>
+                    </div>
+
+                    <div class="group">
+                        <label for="course">Course / Program</label>
+
+                        <input
+                            id="course"
+                            name="course"
+                            type="text"
+                            placeholder="e.g. BS Information Technology"
+                            required>
+                    </div>
+
+                    <div class="group">
+                        <label for="year">Year Level</label>
+
+                        <select id="year" name="year" required>
+                            <option value="">Select year level</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                            <option>5th Year</option>
+                        </select>
+                    </div>
+
+                    <div class="group">
+                        <label for="section">Section</label>
+
+                        <input
+                            id="section"
+                            name="section"
+                            type="text"
+                            placeholder="Enter section"
+                            required>
+                    </div>
+
+                    <div class="group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="Enter email address"
+                            required>
+                    </div>
+
+                </div>
+
+                <h2>Account Information</h2>
+
+                <div class="grid">
+
+                    <div class="group">
+                        <label for="username">Username</label>
+
+                        <input
+                            id="username"
+                            name="username"
+                            type="text"
+                            placeholder="Create username"
+                            required>
+                    </div>
+
+                    <div class="group">
+                        <label for="password">Password</label>
+
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Create password (at least 8 characters)"
+                            minlength="8"
+                            required>
+                    </div>
+
+                    <div class="group full">
+                        <label for="confirm">Confirm Password</label>
+
+                        <input
+                            id="confirm"
+                            name="confirm"
+                            type="password"
+                            placeholder="Confirm password"
+                            minlength="8"
+                            required>
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    Use the same Student ID Number recorded by the university.
+                    Your information will be saved securely to the attendance
+                    system database.
+                </p>
+
+                <button type="submit">
+                    Register Student Account
+                </button>
+
+            </form>
+
+            <p class="back">
+                <a href="login.html">Back to Login</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <script>
+        function validateRegistration(event) {
+
+            event.preventDefault();
+
+            if (
+                document.getElementById('password').value !==
+                document.getElementById('confirm').value
+            ) {
+                alert('Passwords do not match. Please check again.');
+                return false;
+            }
+
+            alert('Form checked. Database registration is not connected yet.');
+
+            return false;
+        }
+    </script>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+
+</body>
+
+</html>

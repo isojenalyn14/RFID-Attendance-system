@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | NORSU Instructor Portal</title>
+    <link rel="stylesheet" href="instructor.css">
+    <link rel="icon" type="image/webp" href="assets/norsu.webp">
+    <link rel="stylesheet" href="assets/branding.css">
+</head>
+<body data-protected data-role="instructor">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="logo" src="assets/norsu.webp" alt="NORSU">
+            <h2>NORSU</h2>
+            <p>RFID Attendance System</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" data-user-initials>IN</div>
+            <div>
+                <strong data-profile-name data-user-name>Instructor</strong>
+                <span>Instructor</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a class="nav-link " href="instructor-dashbroad.html"><span>▦</span>Dashboard</a>
+            <a class="nav-link " href="instructor-subject.html"><span>▣</span>Subject</a>
+            <a class="nav-link active" href="instructor-settings.html"><span>⚙</span>Settings</a>
+        </nav>
+
+        <a class="nav-link logout" href="login.html" data-logout><span>↪</span>Logout</a>
+        <div class="sidebar-note">NORSU • Bais City Campus</div>
+    </aside>
+    <div class="sidebar-overlay"></div>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">☰</button>
+            <div class="topbar-right">
+                <span class="date">November 29, 2026</span>
+                <div class="mini-avatar" data-user-initials>IN</div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="page-title-row">
+                <div>
+                    <p class="eyebrow">ACCOUNT</p>
+                    <h1>Settings</h1>
+                    <p class="muted">Manage your instructor account information.</p>
+                </div>
+            </div>
+
+            <section class="panel settings-card">
+                <div class="settings-heading">
+                    <div class="avatar large">MS</div>
+                    <div>
+                        <h2>Instructor Profile</h2>
+                        <p class="muted">Your account details</p>
+                    </div>
+                </div>
+
+                <form data-profile-form>
+                    <div class="form-grid">
+                        <label>Full Name<input type="text" name="full_name" data-profile-full-name required></label>
+                        <label>Email Address<input type="email" name="email" data-profile-email required></label>
+                        <label>Department<input type="text" name="department" data-profile-department></label>
+                        <label>Username<input type="text" data-profile-username readonly></label>
+                    </div>
+                    <div class="form-actions"><button class="primary-button" type="submit">Update Profile</button></div>
+                </form>
+            </section>
+
+            <section class="panel settings-card">
+                <h2>Change Password</h2>
+                <p class="muted">Update your password to keep your account secure.</p>
+
+                <form data-password-form>
+                    <div class="form-grid" style="margin-top:18px">
+                        <label>Current Password<input type="password" name="current_password" required></label>
+                        <label>New Password<input type="password" name="new_password" minlength="8" required></label>
+                        <label>Confirm New Password<input type="password" name="confirm_password" minlength="8" required></label>
+                    </div>
+                    <div class="form-actions"><button class="primary-button" type="submit">Change Password</button></div>
+                </form>
+            </section>
+
+            <section class="panel settings-card">
+                <h2>Attendance File Location</h2>
+                <p class="muted">Set the folder used for attendance report exports.</p>
+
+                <p class="form-note">This local web version stores attendance in the MySQL database. Report export can be added separately.</p>
+            </section>
+        </div>
+
+        <footer>© 2026 NORSU RFID Attendance System · Instructor Portal</footer>
+    </main>
+
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const overlay = document.querySelector(".sidebar-overlay");
+
+        function closeMenu() {
+            document.body.classList.remove("menu-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open menu");
+            menuButton.textContent = "☰";
+        }
+
+        menuButton.addEventListener("click", function () {
+            const isOpen = document.body.classList.toggle("menu-open");
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+            menuButton.textContent = isOpen ? "✕" : "☰";
+        });
+
+        overlay.addEventListener("click", closeMenu);
+
+        document.querySelectorAll(".navigation .nav-link, .logout").forEach(function (link) {
+            link.addEventListener("click", closeMenu);
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 1024) closeMenu();
+        });
+    </script>
+
+<script src="assets/js/api.js"></script><script src="assets/js/portal.js"></script><script src="assets/js/auth.js"></script>
+<script src="assets/js/system.js"></script>
+</body>
+</html>

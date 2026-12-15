@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NORSU Dean Portal</title>
+    <link rel="stylesheet" href="dean.css">
+    <link rel="icon" type="image/webp" href="assets/norsu.webp">
+    <link rel="stylesheet" href="assets/branding.css">
+</head>
+<body data-protected data-role="dean">
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="logo" src="assets/norsu.webp" alt="NORSU">
+            <h2>NORSU</h2>
+            <p>RFID Attendance System</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" data-user-initials>DE</div>
+            <div>
+                <strong data-profile-name data-user-name>Dean</strong>
+                <span>Dean / Administrator</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a class="nav-link active" href="dean-dashboard.html">
+                <span class="nav-icon">▦</span>Dashboard
+            </a>
+            <a class="nav-link " href="dean-instructors.html">
+                <span class="nav-icon">♟</span>Instructors
+            </a>
+            <a class="nav-link " href="dean-subjects.html">
+                <span class="nav-icon">▣</span>Subjects
+            </a>
+            <a class="nav-link " href="dean-alerts.html">
+                <span class="nav-icon">♧</span>Student Alerts
+            </a>
+            <a class="nav-link " href="dean-settings.html">
+                <span class="nav-icon">⚙</span>Settings
+            </a>
+        </nav>
+
+        <a class="nav-link logout" href="login.html" data-logout>
+            <span class="nav-icon">↪</span>Logout
+        </a>
+
+        <div class="sidebar-note">NORSU • Bais City Campus</div>
+    </aside>
+
+    <div class="sidebar-overlay"></div>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">☰</button>
+            <div class="topbar-right">
+                <span class="date">NORSU Bais City Campus</span>
+                <div class="mini-avatar" data-user-initials>DE</div>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="welcome">
+                <p class="eyebrow">DEAN PORTAL</p>
+                <h1>Welcome, <span data-user-name>Dean</span>!</h1>
+                <p>Monitor instructors, subjects, and student attendance.</p>
+            </section>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <div class="stat-icon">♟</div>
+                    <div>
+                        <strong data-stat-instructors>0</strong>
+                        <span>Total Instructors</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">▣</div>
+                    <div>
+                        <strong data-stat-subjects>0</strong>
+                        <span>Total Subjects</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <strong data-stat-present>0</strong>
+                        <span>Students Present</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon red">!</div>
+                    <div>
+                        <strong data-stat-alerts>0</strong>
+                        <span>Absence Alerts</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="grid-two">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Attendance</h2>
+                            <p>Latest attendance submitted by instructors.</p>
+                        </div>
+                        <a class="secondary-button" href="dean-subjects.html">View Subjects</a>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Subject</th>
+                                    <th>Instructor</th>
+                                    <th>Present</th>
+                                </tr>
+                            </thead>
+                            <tbody data-dean-recent><tr><td colspan="4">Loading recent attendance...</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Student Absence Alerts</h2>
+                            <p>Students with three consecutive absences.</p>
+                        </div>
+                    </div>
+
+                    <div class="alert-card">
+                        <div class="alert-number" data-alert-number>0</div>
+                        <div>
+                            <h3>3 Consecutive Absences</h3>
+                            <p>Three students need attendance follow-up. Review the alerts and notify their instructors.</p>
+                        </div>
+                    </div>
+
+                    <a class="primary-button" href="dean-alerts.html">View Student Alerts</a>
+                </section>
+            </div>
+        </div>
+
+        <footer>© 2026 NORSU RFID Attendance System · Dean Portal</footer>
+    </main>
+
+    <script src="dean.js"></script>
+<script src="assets/js/api.js"></script><script src="assets/js/portal.js"></script><script src="assets/js/auth.js"></script>
+<script src="assets/js/system.js"></script>
+</body>
+</html>

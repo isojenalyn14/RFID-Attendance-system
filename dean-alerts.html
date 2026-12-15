@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Alerts | NORSU Dean Portal</title>
+    <link rel="stylesheet" href="dean.css">
+    <link rel="icon" type="image/webp" href="assets/norsu.webp">
+    <link rel="stylesheet" href="assets/branding.css">
+</head>
+<body data-protected data-role="dean">
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="logo" src="assets/norsu.webp" alt="NORSU">
+            <h2>NORSU</h2>
+            <p>RFID Attendance System</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" data-user-initials>DE</div>
+            <div>
+                <strong data-profile-name data-user-name>Dean</strong>
+                <span>Dean / Administrator</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a class="nav-link " href="dean-dashboard.html">
+                <span class="nav-icon">▦</span>Dashboard
+            </a>
+            <a class="nav-link " href="dean-instructors.html">
+                <span class="nav-icon">♟</span>Instructors
+            </a>
+            <a class="nav-link " href="dean-subjects.html">
+                <span class="nav-icon">▣</span>Subjects
+            </a>
+            <a class="nav-link active" href="dean-alerts.html">
+                <span class="nav-icon">♧</span>Student Alerts
+            </a>
+            <a class="nav-link " href="dean-settings.html">
+                <span class="nav-icon">⚙</span>Settings
+            </a>
+        </nav>
+
+        <a class="nav-link logout" href="login.html" data-logout>
+            <span class="nav-icon">↪</span>Logout
+        </a>
+
+        <div class="sidebar-note">NORSU • Bais City Campus</div>
+    </aside>
+
+    <div class="sidebar-overlay"></div>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">☰</button>
+            <div class="topbar-right">
+                <span class="date">NORSU Bais City Campus</span>
+                <div class="mini-avatar" data-user-initials>DE</div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">ATTENDANCE MONITORING</p>
+                    <h1>Student Alerts</h1>
+                    <p>Review students with three consecutive absences.</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <div class="stat-icon red">!</div>
+                    <div>
+                        <strong data-alert-three>0</strong>
+                        <span>Students with 3 Absences</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <div>
+                        <strong data-alert-two>0</strong>
+                        <span>Students with 2 Absences</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <strong data-regular-students>0</strong>
+                        <span>Regular Students</span>
+                    </div>
+                </article>
+            </div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Students Requiring Follow-up</h2>
+                        <p>Live attendance alerts from the local database.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Subject</th>
+                                <th>Instructor</th>
+                                <th>Consecutive Absences</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody data-dean-alerts><tr><td colspan="6">Loading alerts...</td></tr></tbody>
+                    </table>
+                </div>
+
+                <div class="notice">Please notify the instructor and student about repeated absences.</div>
+
+                <div class="form-actions">
+                    <button class="primary-button" type="button" data-reminder>➤ Send Reminder</button>
+                </div>
+
+                <p class="empty-note" id="reminderMessage" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+
+        <footer>© 2026 NORSU RFID Attendance System · Dean Portal</footer>
+    </main>
+
+    <script src="dean.js"></script>
+<script src="assets/js/api.js"></script><script src="assets/js/portal.js"></script><script src="assets/js/auth.js"></script>
+<script src="assets/js/system.js"></script>
+</body>
+</html>
