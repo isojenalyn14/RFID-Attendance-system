@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RFID Scan Station | NORSU Attendance System</title>
+  <link rel="stylesheet" href="/assets/css/station.css">
+  <link rel="icon" type="image/webp" href="/assets/img/norsu.webp">
+  <link rel="stylesheet" href="/assets/css/branding.css">
+</head>
+<body data-protected>
+
+  <header class="station-topbar">
+    <div class="station-brand">
+      <img class="station-logo" src="/assets/img/norsu.webp" alt="NORSU">
+      <div>
+        <p class="eyebrow">NORSU RFID ATTENDANCE SYSTEM</p>
+        <h1>RFID Scan Station</h1>
+      </div>
+    </div>
+    <div class="station-user">
+      <div class="user-chip">
+        <div class="avatar" data-user-initials>--</div>
+        <div>
+          <strong data-user-name>Loading...</strong>
+          <span data-station-role>Checking account...</span>
+        </div>
+      </div>
+      <a class="btn btn-ghost" id="backLink" href="/login.html">Back to portal</a>
+      <a class="btn btn-ghost" href="/login.html" data-logout>Logout</a>
+    </div>
+  </header>
+
+  <main class="station-main">
+
+    <section class="station-card">
+      <div class="card-head">
+        <span class="step">1</span>
+        <div>
+          <h2>Choose the class to record</h2>
+          <p>Every card tapped while connected is recorded for the selected subject, for today.</p>
+        </div>
+      </div>
+      <div class="field-row">
+        <label class="field" for="subjectSelect">
+          <span>Subject</span>
+          <select id="subjectSelect" disabled>
+            <option value="">Loading subjects...</option>
+          </select>
+        </label>
+        <button id="reloadSubjects" class="btn btn-ghost" type="button">Reload list</button>
+      </div>
+      <p class="subject-meta" id="subjectMeta">Select a subject to see its schedule, room and grace period.</p>
+      <div class="notice" id="subjectNotice" hidden></div>
+    </section>
+
+    <section class="station-card">
+      <div class="card-head">
+        <span class="step">2</span>
+        <div>
+          <h2>Connect the RFID reader</h2>
+          <p>Plug the Arduino Uno into this computer with USB, close the Arduino Serial Monitor, then connect it below.</p>
+        </div>
+      </div>
+      <div class="reader-row">
+        <button id="connectBtn" class="btn btn-primary" type="button" disabled>Connect reader (USB serial)</button>
+        <button id="disconnectBtn" class="btn btn-ghost" type="button" hidden>Disconnect</button>
+        <span class="badge" id="readerBadge" data-tone="idle">Not connected</span>
+      </div>
+      <p class="hint" id="serialHint">Uses the browser's Web Serial API: open this page in Google Chrome or Microsoft Edge on the computer that runs XAMPP (localhost). Select the Arduino's COM port, 9600 baud.</p>
+      <div class="notice" id="readerNotice" hidden></div>
+    </section>
+
+    <section class="station-card">
+      <div class="live-head">
+        <div class="card-head">
+          <span class="step">3</span>
+          <div>
+            <h2>Live scanning</h2>
+            <p id="liveSubtitle">Select a subject and connect the reader to start.</p>
+          </div>
+        </div>
+        <div class="live-stats">
+          <div class="mini-stat"><strong id="statRecorded">0</strong><span>Recorded</span></div>
+          <div class="mini-stat"><strong id="statLate">0</strong><span>Late</span></div>
+          <div class="mini-stat"><strong id="statRejected">0</strong><span>Not accepted</span></div>
+        </div>
+      </div>
+
+      <div class="last-scan" id="lastScan" data-tone="idle">
+        <div class="last-icon" aria-hidden="true">ID</div>
+        <div>
+          <p class="last-label">Last scan</p>
+          <strong id="lastScanTitle">Waiting for a card...</strong>
+          <p id="lastScanDetail">The result of the next tap will appear here.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="scan-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Card UID</th>
+              <th>Student</th>
+              <th>Subject</th>
+              <th>Result</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="scanLog">
+            <tr><td colspan="6" class="empty-row">No scans yet in this session.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="station-footer">&copy; 2026 NORSU RFID Attendance System &middot; RFID Scan Station</footer>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/portal.js"></script>
+  <script src="/assets/js/station.js"></script>
+</body>
+</html>

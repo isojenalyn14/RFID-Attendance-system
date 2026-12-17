@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Attendance | NORSU</title>
+
+    <link rel="stylesheet" href="/assets/css/student.css">
+    <link rel="icon" type="image/webp" href="/assets/img/norsu.webp">
+    <link rel="stylesheet" href="/assets/css/branding.css">
+</head>
+
+<body data-protected data-role="student" data-page="student-attendance">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <img class="logo" src="/assets/img/norsu.webp" alt="NORSU">
+
+            <div>
+                <h2>NORSU</h2>
+                <p>RFID Attendance System</p>
+            </div>
+
+        </div>
+
+        <div class="profile">
+
+            <div class="avatar" data-user-initials>
+                ST
+            </div>
+
+            <h3 data-profile-name data-user-name>
+                Student
+            </h3>
+
+            <p data-profile-program data-user-program></p>
+
+        </div>
+
+        <nav>
+
+            <a href="/student/dashboard.html">
+                ▦ Dashboard
+            </a>
+
+            <a class="active" href="/student/attendance.html">
+                ▤ My Attendance
+            </a>
+
+            <a href="/student/subjects.html">
+                ▣ My Subjects
+            </a>
+
+            <a href="/student/notifications.html">
+                ♧ Notifications
+                <span class="count" data-notification-count>
+                    0
+                </span>
+            </a>
+
+            <a href="/student/settings.html">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+        <a class="logout" href="/login.html" data-logout>
+            ↪ Logout
+        </a>
+
+    </aside>
+
+    <div class="main">
+
+        <header>
+
+            <button
+                class="menu-btn"
+                aria-label="Open menu"
+                onclick="toggleMenu()">
+                ☰
+            </button>
+
+            <div>
+                <h2>My Attendance</h2>
+                <p>View your attendance records</p>
+            </div>
+
+        </header>
+
+        <main>
+
+            <section class="panel">
+
+                <h3>Attendance History</h3>
+
+                <div class="filters">
+
+                    <input
+                        type="date"
+                        aria-label="Filter by date"
+                        data-attendance-date-filter>
+
+                    <select
+                        aria-label="Filter by subject"
+                        data-attendance-subject-filter>
+
+                        <option>All Subjects</option>
+                        <option>Database Management</option>
+                        <option>Web Development</option>
+                        <option>Networking</option>
+
+                    </select>
+
+                    <select
+                        aria-label="Filter by status"
+                        data-attendance-status-filter>
+
+                        <option value="">All Status</option>
+                        <option value="present">Present</option>
+                        <option value="late">Late</option>
+                        <option value="absent">Absent</option>
+
+                    </select>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Time In</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody data-student-attendance>
+
+                            <tr>
+                                <td colspan="4">
+                                    Loading attendance...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="/assets/js/student.js"></script>
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/portal.js"></script>
+    <script src="/assets/js/auth.js"></script>
+    <script src="/assets/js/system.js"></script>
+
+</body>
+
+</html>

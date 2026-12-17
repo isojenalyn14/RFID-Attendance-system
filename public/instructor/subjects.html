@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject | NORSU Instructor Portal</title>
+    <link rel="stylesheet" href="/assets/css/instructor.css">
+    <link rel="icon" type="image/webp" href="/assets/img/norsu.webp">
+    <link rel="stylesheet" href="/assets/css/branding.css">
+</head>
+<body data-protected data-role="instructor" data-page="instructor-subjects">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="logo" src="/assets/img/norsu.webp" alt="NORSU">
+            <h2>NORSU</h2>
+            <p>RFID Attendance System</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" data-user-initials>IN</div>
+            <div>
+                <strong data-profile-name data-user-name>Instructor</strong>
+                <span>Instructor</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a class="nav-link " href="/instructor/dashboard.html"><span>▦</span>Dashboard</a>
+            <a class="nav-link active" href="/instructor/subjects.html"><span>▣</span>Subject</a>
+            <a class="nav-link " href="/station.html"><span>📡</span>RFID Station</a>
+            <a class="nav-link " href="/instructor/settings.html"><span>⚙</span>Settings</a>
+        </nav>
+
+        <a class="nav-link logout" href="/login.html" data-logout><span>↪</span>Logout</a>
+        <div class="sidebar-note">NORSU • Bais City Campus</div>
+    </aside>
+    <div class="sidebar-overlay"></div>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">☰</button>
+            <div class="topbar-right">
+                <span class="date">November 29, 2026</span>
+                <div class="mini-avatar" data-user-initials>IN</div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <div class="page-title-row">
+                <div>
+                    <p class="eyebrow">INSTRUCTOR MENU</p>
+                    <h1>My Subjects</h1>
+                    <p class="muted">Manage your assigned subjects and class schedules.</p>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                    <a href="/station.html" class="secondary-button">RFID Scan Station</a>
+                    <a href="#add-subject" class="primary-button">＋ Add Subject</a>
+                </div>
+            </div>
+
+            <div class="stats compact-stats">
+                <article class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <div>
+                        <strong data-stat-subjects>0</strong>
+                        <span>Total Subjects</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <strong data-stat-sessions>0</strong>
+                        <span>Completed Today</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">◷</div>
+                    <div>
+                        <strong>—</strong>
+                        <span>Classes Recorded Today</span>
+                    </div>
+                </article>
+            </div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Subject List</h2>
+                        <p>Your assigned subjects for this term.</p>
+                    </div>
+                    <span class="count-label" data-subject-count>0 Subjects</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject Code</th>
+                                <th>Subject Name</th>
+                                <th>Schedule</th>
+                                <th>Class Time</th>
+                                <th>Status</th>
+                                <th>Room</th>
+                            </tr>
+                        </thead>
+
+                        <tbody data-instructor-subject-table><tr><td colspan="6">Loading subjects...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="add-subject" class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Add Subject</h2>
+                        <p>Enter the subject and class schedule details.</p>
+                    </div>
+                </div>
+
+                <form data-subject-form>
+                    <div class="form-grid">
+                        <label>
+                            Subject Code
+                            <input type="text" name="subject_code" placeholder="e.g. IT 104" required>
+                        </label>
+
+                        <label>
+                            Subject Name
+                            <input type="text" name="subject_name" placeholder="e.g. Systems Analysis" required>
+                        </label>
+
+                        <label>
+                            Class Schedule
+                            <select name="schedule" required>
+                                <option value="">Select schedule</option>
+                                <option>MWF</option>
+                                <option>TTh</option>
+                                <option>Saturday</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Grace Period
+                            <select name="grace_minutes">
+                                <option value="15">15 minutes</option>
+                                <option value="5">5 minutes</option>
+                                <option value="10">10 minutes</option>
+                                <option value="20">20 minutes</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Start Time
+                            <input type="time" name="start_time" required>
+                        </label>
+
+                        <label>
+                            End Time
+                            <input type="time" name="end_time" required>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="secondary-button">Clear</button>
+                        <button type="submit" class="primary-button">Save Subject</button>
+                    </div>
+
+                    <p class="form-note">Your subject details will be saved to the local attendance database.</p>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading"><div><h2>Class Attendance</h2><p>Record a manual attendance entry or mark remaining enrolled students absent for a class date.</p></div></div>
+                <form data-manual-attendance-form>
+                    <div class="form-grid">
+                        <label>Subject<select name="subject_id" data-subject-picker required><option value="">Select subject</option></select></label>
+                        <label>Student ID Number<input name="student_number" required placeholder="University student ID"></label>
+                    </div>
+                    <div class="form-actions"><button class="primary-button" type="submit">Record Present / Late</button></div>
+                </form>
+                <form data-mark-absent-form style="margin-top:16px">
+                    <div class="form-grid">
+                        <label>Subject<select name="subject_id" data-subject-picker required><option value="">Select subject</option></select></label>
+                        <label>Class Date<input type="date" name="attendance_date" required></label>
+                    </div>
+                    <div class="form-actions"><button class="secondary-button" type="submit">Mark Remaining Enrolled Students Absent</button></div>
+                </form>
+                <p class="form-note" data-attendance-action-message></p>
+            </section>
+
+        </div>
+
+        <footer>© 2026 NORSU RFID Attendance System · Instructor Portal</footer>
+    </main>
+
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const overlay = document.querySelector(".sidebar-overlay");
+
+        function closeMenu() {
+            document.body.classList.remove("menu-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open menu");
+            menuButton.textContent = "☰";
+        }
+
+        menuButton.addEventListener("click", function () {
+            const isOpen = document.body.classList.toggle("menu-open");
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+            menuButton.textContent = isOpen ? "✕" : "☰";
+        });
+
+        overlay.addEventListener("click", closeMenu);
+
+        document.querySelectorAll(".navigation .nav-link, .logout").forEach(function (link) {
+            link.addEventListener("click", closeMenu);
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 1024) closeMenu();
+        });
+    </script>
+
+<script src="/assets/js/api.js"></script><script src="/assets/js/portal.js"></script><script src="/assets/js/auth.js"></script>
+<script src="/assets/js/system.js"></script>
+</body>
+</html>

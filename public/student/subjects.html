@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Subjects | NORSU</title>
+
+    <link rel="stylesheet" href="/assets/css/student.css">
+    <link rel="icon" type="image/webp" href="/assets/img/norsu.webp">
+    <link rel="stylesheet" href="/assets/css/branding.css">
+</head>
+
+<body data-protected data-role="student" data-page="student-subjects">
+
+    
+    <aside class="sidebar" id="sidebar">
+
+        
+
+        <div class="brand">
+
+            <img class="logo" src="/assets/img/norsu.webp" alt="NORSU">
+
+            <div>
+                <h2>NORSU</h2>
+                <p>RFID Attendance System</p>
+            </div>
+
+        </div>
+
+        
+
+        <div class="profile">
+
+            <div class="avatar" data-user-initials>
+                ST
+            </div>
+
+            <h3 data-profile-name data-user-name>
+                Student
+            </h3>
+
+            <p data-profile-program data-user-program></p>
+
+        </div>
+
+      
+
+        <nav>
+
+            <a href="/student/dashboard.html">
+                ▦ Dashboard
+            </a>
+
+            <a href="/student/attendance.html">
+                ▤ My Attendance
+            </a>
+
+            <a class="active" href="/student/subjects.html">
+                ▣ My Subjects
+            </a>
+
+            <a href="/student/notifications.html">
+                ♧ Notifications
+                <span class="count" data-notification-count>
+                    0
+                </span>
+            </a>
+
+            <a href="/student/settings.html">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+       
+
+        <a class="logout" href="/login.html" data-logout>
+            ↪ Logout
+        </a>
+
+    </aside>
+
+
+    <div class="main">
+
+        
+        <header>
+
+            <button
+                class="menu-btn"
+                aria-label="Open menu"
+                onclick="toggleMenu()">
+                ☰
+            </button>
+
+            <div>
+                <h2>My Subjects</h2>
+                <p>Your enrolled subjects and schedules</p>
+            </div>
+
+        </header>
+
+     
+
+        <main>
+
+            <section class="panel">
+
+                <h3>Enrolled Subjects</h3>
+
+                <div data-student-subjects>
+                    <p>Loading subjects...</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <script src="/assets/js/student.js"></script>
+
+    <script src="/assets/js/api.js"></script>
+
+    <script src="/assets/js/portal.js"></script>
+
+    <script src="/assets/js/auth.js"></script>
+
+    <script src="/assets/js/system.js"></script>
+
+</body>
+
+</html>
