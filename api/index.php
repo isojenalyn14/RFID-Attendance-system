@@ -38,6 +38,12 @@ function clean_string($value, int $max = 190): string {
     $value = trim((string)$value);
     return function_exists('mb_substr') ? mb_substr($value, 0, $max, 'UTF-8') : substr($value, 0, $max);
 }
+// Card UIDs are stored/compared as uppercase hex with no spaces or separators (e.g. A1B2C3D4),
+// which is exactly what the Arduino RC522 reader prints.
+function normalize_rfid_uid($value): string {
+    $value = strtoupper(trim((string)$value));
+    return (string)preg_replace('/[^0-9A-F]/', '', $value);
+}
 function user_payload(array $row): array {
     return [
         'id'=>(int)$row['id'], 'role'=>$row['role'], 'username'=>$row['username'],
@@ -183,10 +189,9 @@ try {
                 $q=$pdo->prepare($sql);$q->execute($params);respond(['success'=>true,'attendance'=>$q->fetchAll()]);
             }
             if ($method==='POST') {
-                
-                $card=clean_string($input['card_uid']??'',100);$studentId=(int)($input['student_id']??0);
+                $card=normalize_rfid_uid($input['card_uid']??'');$studentId=(int)($input['student_id']??0);
                 if(!empty($input['student_number'])){$q=$pdo->prepare('SELECT id FROM users WHERE student_id=? AND role="student" AND status="active"');$q->execute([clean_string($input['student_number'],60)]);$studentId=(int)$q->fetchColumn();}
-                if($card!==''){$q=$pdo->prepare('SELECT id FROM users WHERE rfid_uid=? AND role="student" AND status="active"');$q->execute([$card]);$studentId=(int)$q->fetchColumn();}
+                if($card!==''){$q=$pdo->prepare('SELECT id FROM users WHERE rfid_uid IS NOT NULL AND rfid_uid<>"" AND UPPER(REPLACE(REPLACE(REPLACE(REPLACE(rfid_uid," ",""),":",""),"-",""),"_",""))=? AND role="student" AND status="active" LIMIT 1');$q->execute([$card]);$studentId=(int)$q->fetchColumn();}
                 if(!$studentId) respond(['success'=>false,'message'=>'Unknown RFID card or student.'],404);
                 $subjectId=(int)($input['subject_id']??0);
                 $q=$pdo->prepare('SELECT * FROM subjects WHERE id=? AND status="active"');$q->execute([$subjectId]);$subject=$q->fetch();
@@ -204,7 +209,14 @@ try {
                 $source = $card !== '' ? 'rfid' : 'manual';
                 $q=$pdo->prepare('INSERT INTO attendance(student_id,subject_id,attendance_date,time_in,status,source) VALUES(?,?,CURDATE(),CURTIME(),?,?) ON DUPLICATE KEY UPDATE status=IF(time_in IS NULL,VALUES(status),status),time_in=COALESCE(time_in,CURTIME()),source=VALUES(source)');
                 $q->execute([$studentId,$subjectId,$status,$source]);
-                respond(['success'=>true,'message'=>'Attendance recorded.','status'=>$status]);
+                $already=((int)$q->rowCount()===0);
+                $q=$pdo->prepare('SELECT attendance_date,time_in,status FROM attendance WHERE student_id=? AND subject_id=? AND attendance_date=CURDATE()');
+                $q->execute([$studentId,$subjectId]);$saved=$q->fetch()?:null;
+                $q=$pdo->prepare('SELECT full_name,student_id FROM users WHERE id=?');$q->execute([$studentId]);$student=$q->fetch()?:null;
+                respond(['success'=>true,'message'=>'Attendance recorded.','status'=>$saved['status']??$status,'already_recorded'=>$already,
+                    'student_id'=>$studentId,'student_name'=>$student['full_name']??'','student_number'=>$student['student_id']??'',
+                    'subject_id'=>$subjectId,'subject_code'=>$subject['subject_code'],'subject_name'=>$subject['subject_name'],
+                    'attendance_date'=>$saved['attendance_date']??$now->format('Y-m-d'),'time_in'=>$saved['time_in']??null]);
             }
             respond(['success'=>false,'message'=>'Method not allowed.'],405);
 
@@ -328,11 +340,20 @@ try {
             require_role(['dean']);
             $studentId=(int)($input['student_id']??0);
             if(!empty($input['student_number'])){$q=$pdo->prepare('SELECT id FROM users WHERE student_id=? AND role="student"');$q->execute([clean_string($input['student_number'],60)]);$studentId=(int)$q->fetchColumn();}
-            $uid=clean_string($input['rfid_uid']??'',100);
-            if(!$studentId || !$uid) respond(['success'=>false,'message'=>'Student ID and RFID UID are required.'],422);
-            $q=$pdo->prepare('UPDATE users SET rfid_uid=? WHERE id=? AND role="student"');
-            $q->execute([$uid,$studentId]);
-            respond(['success'=>true,'message'=>'RFID card assigned.']);
+            $uid=normalize_rfid_uid($input['rfid_uid']??'');
+            if(!$studentId || strlen($uid)<4) respond(['success'=>false,'message'=>'A valid student and RFID UID (hex characters 0-9, A-F) are required.'],422);
+            try {
+                $q=$pdo->prepare('UPDATE users SET rfid_uid=? WHERE id=? AND role="student"');
+                $q->execute([$uid,$studentId]);
+            } catch (PDOException $e) {
+                if ((int)($e->errorInfo[1] ?? 0) === 1062) respond(['success'=>false,'message'=>'This RFID card is already assigned to another student.'],409);
+                throw $e;
+            }
+            if ($q->rowCount() === 0) {
+                $chk=$pdo->prepare('SELECT rfid_uid FROM users WHERE id=? AND role="student"');$chk->execute([$studentId]);
+                if ($chk->fetchColumn() === false) respond(['success'=>false,'message'=>'Student account not found.'],404);
+            }
+            respond(['success'=>true,'message'=>'RFID card assigned.','rfid_uid'=>$uid]);
 
         case 'flashdrive-import':
             require_role(['dean']);

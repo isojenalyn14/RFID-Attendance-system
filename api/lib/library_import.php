@@ -497,7 +497,12 @@ function import_student_row(PDO $pdo, array $f, string $ref, array &$res): void
     $password = trim($f['password'] ?? '');
     $status = import_normalize_status($f['status'] ?? '');
 
-    $rfid = trim($f['rfid_uid'] ?? '');
+    $rfidRaw = trim($f['rfid_uid'] ?? '');
+    // Normalise to uppercase hex with no separators so it matches what the RC522 reader sends.
+    $rfid = strtoupper((string)preg_replace('/[^0-9A-Fa-f]/', '', $rfidRaw));
+    if ($rfidRaw !== '' && $rfid === '') {
+        $res['warnings'][] = $ref . ': RFID UID "' . $rfidRaw . '" is not valid hex; card not updated.';
+    }
     if ($rfid !== '' && import_value_taken($pdo, 'rfid_uid', $rfid, $id)) {
         $res['warnings'][] = $ref . ': RFID UID "' . $rfid . '" is already assigned to another student; card not updated.';
         $rfid = '';
